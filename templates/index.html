@@ -1,1 +1,152 @@
-
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список прочитанных книг</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            margin: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        form {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .form-group {
+            margin-bottom: 10px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px 20px;
+            margin-right: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-add {
+            background-color: #27ae60;
+            color: white;
+        }
+        .btn-add:hover {
+            background-color: #229954;
+        }
+        .btn-clear {
+            background-color: #e74c3c;
+            color: white;
+        }
+        .btn-clear:hover {
+            background-color: #c0392b;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #34495e;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .book-name {
+            font-style: italic;
+            color: #2c3e50;
+        }
+        .empty-message {
+            text-align: center;
+            color: #7f8c8d;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 Список прочитанных книг</h1>
+    </header>
+    
+    <div class="container">
+        <form method="POST" action="/">
+            <h2>Добавить новую книгу</h2>
+            <div class="form-group">
+                <label for="author">Автор:</label>
+                <input type="text" id="author" name="author" placeholder="Введите автора" required>
+            </div>
+            <div class="form-group">
+                <label for="name">Название:</label>
+                <input type="text" id="name" name="name" placeholder="Введите название книги" required>
+            </div>
+            <button type="submit" class="btn-add">Добавить книгу</button>
+        </form>
+        
+        <form method="POST" action="/clear" onsubmit="return confirm('Вы действительно хотите очистить весь список ваших книг?');">
+            <button type="submit" class="btn-clear">Clear</button>
+        </form>
+        
+        <h2>Мои книги</h2>
+        {% if books %}
+        <table>
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Автор</th>
+                    <th>Название</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ book.author }}</td>
+                    <td class="book-name">{{ book.name }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty-message">Список книг пуст. Добавьте первую книгу!</p>
+        {% endif %}
+    </div>
+</body>
+</html>
